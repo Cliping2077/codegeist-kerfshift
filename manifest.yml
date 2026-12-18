@@ -1,0 +1,83 @@
+modules:
+  jira:globalPage:
+    - key: kerfshift-board
+      title: Kerfshift
+      resource: board
+      layout: blank
+      resolver:
+        function: resolver
+  rovo:agent:
+    - key: kerfshift-planner
+      name: Kerfshift Planner
+      description: Find the shortest matching offcut that avoids opening a new bar
+        across exhibit jobs.
+      prompt: >
+        Use the plan-rails action for every calculation. Never infer lengths,
+        stock availability or dimensions from prose. Use sample or
+        sample-plus-one only when explicitly requested. Always label samples.
+        For Jira ask for exact issue keys, net stock mm and allowance mm per
+        part. Obtain both the profile code and usable length for any real
+        offcut. Repeat the returned source, SKU, counts and minimum usable
+        length. Explain the moved piece IDs. If ok is false, report the error
+        without a plan. Never authorize a cut or claim inventory has been
+        reserved.
+      conversationStarters:
+        - In the sample plus one millimetre, can a 599 mm offcut save a bar?
+        - Run the sample plus one millimetre with a 600 mm offcut. Which part
+          moves?
+      actions:
+        - plan-rails
+  action:
+    - key: plan-rails
+      name: Plan exhibit rails
+      function: plan-action
+      actionVerb: GET
+      description: Compare separate and pooled batches and find the shortest useful
+        matching offcut.
+      inputs:
+        mode:
+          title: Data source
+          type: string
+          description: Use jira for live orders, sample for the original example,
+            sample-plus-one for the revised example.
+          required: true
+        issueKeys:
+          title: Jira work items
+          type: string
+          description: Comma-separated Jira keys. Required only for jira mode.
+          required: false
+        stockMm:
+          title: Usable stock length
+          type: integer
+          description: Net millimetres per new bar. Required only for jira mode.
+          required: false
+        kerfMm:
+          title: Per-part allowance
+          type: integer
+          description: Whole millimetres charged to each piece. Required only for jira mode.
+          required: false
+        offcutMm:
+          title: One offcut
+          type: integer
+          description: Optional usable millimetres of one available offcut.
+          required: false
+        offcutSku:
+          title: Offcut profile and finish
+          type: string
+          description: Exact SKU for a Jira offcut. Omit for samples.
+          required: false
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: plan-action
+      handler: index.planRails
+resources:
+  - key: board
+    path: static/board/build
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/10b46ff3-4ec4-4be2-af13-baeaa59afe0e

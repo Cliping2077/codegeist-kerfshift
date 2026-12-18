@@ -1,0 +1,47 @@
+# Kerfshift
+
+**Can one millimetre force a whole new bar off the rack?** This Jira Cloud app helps exhibit fabricators answer that question across jobs. It finds the shortest matching offcut that can save a new bar and identifies exactly which pieces to move.
+
+![Sample calculation with a 600 mm offcut](docs/sample.png)
+
+## Try it in a minute
+
+Open Apps → Kerfshift on a site with the app installed. The editable sample runs without a project or agent configuration.
+
+1. Six pieces plus allowances fit exactly into two 3,000 mm bars. Three bars would be needed if the jobs were kept separate.
+2. Click **Try a +1 mm revision**. The entry arch now requires an extra millimetre. Two bars can supply only 6,000 mm of the 6,001 mm batch.
+3. Select **599 mm** and then **600 mm**. The revised arch piece needs 601 mm. A *different* piece, EX-42#2 from the display plinth, needs just 597 + 3. Select **Display plinth** to trace both of its pieces.
+4. Choose **Export plan** for a picking sheet. The sample is labeled. This example consumes the offcut and two new bars. It does not measure cash savings.
+
+## Plan with Jira
+
+Use one separate plain paragraph per open work item's description, for example the three lines below on **three different items**. A repeated number represents a separate piece. Use one exact SKU for interchangeable profile and finish. The built-in job card builder creates the line.
+
+```text
+RAIL/1 AL20-BK 1797,597
+RAIL/1 AL20-BK 1497,597
+RAIL/1 AL20-BK 897,597
+```
+
+Select **Use Jira jobs**. Enter the actual keys separated by commas, 3000 usable mm per bar, 3 mm per piece and optionally one offcut with its SKU. Check physical compatibility, then select **Check Jira jobs**. Click a job in the plan to navigate to its work item. Change the first job's second part to 598 in Jira and recheck. **Recheck & export** compares the new result with the displayed plan. If different, review the new layout and export again. A closed, unreadable, malformed or incompatible job stops the entire batch.
+
+On sites with Rovo enabled, ask **Kerfshift Planner** to run the sample plus one millimetre with a 600 mm offcut. For live plans provide keys, net bar length, allowance and any offcut SKU and length. The `plan-rails` action computes the figures. Check the board before relying on generated prose.
+
+## Why the answer is exact within this model
+
+For each subset of parts, the solver chooses a group that fits one bar and minimizes the remaining number of bars. It only tries groups containing the first unassigned part, which removes duplicate orderings while retaining every possible partition. For each potential offcut group we also know how many bars its complement requires. The lightest group that lowers that count gives the minimum useful offcut. One shorter offcut can replace at most one bar because any solution with the offcut can instead use one extra full bar.
+
+The same [engine](src/reference/engine.mjs) powers the sample, Forge resolver and Rovo action. We cap each request at six open jobs in one project and twelve pieces, so there are at most 4,096 subset states. The [tests](src/reference/engine.test.mjs) include an independent placement oracle on 320 seeded examples.
+
+## Boundaries and data handling
+
+- Straight lengths, one SKU, equal usable stock of 100–20,000 whole mm, a fixed 0–20 mm per piece and one optional shorter offcut. The objective is the fewest new bars. It does not optimize reusable tail value, cut order, angles or saw setup. Verify machine constraints, net stock, batch compatibility and timing separately. No inventory reservation or machine control.
+- Forge requests only `read:jira-work`. Jira reads use the caller's identity for the explicit keys, twice per successful calculation, with at most three concurrent reads. The adapter stops dispatch at its deadline. Sequential checks can miss later edits and are not a transaction.
+- No database, analytics, third-party service or Jira write. Description, project, status and update time are parsed server-side. The browser receives the resulting plan including keys, SKU and lengths. Rovo conversations and copied sheets can contain those values. Share only with authorized recipients. Platform retention policies apply.
+- Source-code issues can be reported via GitHub. Omit confidential project details.
+
+## Build your own development copy
+
+Install Node 24 and the Atlassian Forge CLI. Use a separate Forge app ID. Run `npm ci`, `npm test`, `npm run build`, then `forge register` to replace the manifest ID with your own. Run `forge lint`, `forge deploy -e development` and `forge install -e development` on a Jira test site. The generated bundle lives in `static/board/build`. The frontend needs the Forge bridge in Jira for live access.
+
+Created for Codegeist 2026, Apps for Specialized Industries. AI assistance was used for implementation, test design and documentation. The product examples are synthetic.

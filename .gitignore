@@ -1,0 +1,7 @@
+node_modules/
+.env*
+*.log
+.toolchain/
+local-preview/
+
+static/board/build/
