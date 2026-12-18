@@ -2,7 +2,11 @@
 
 **Can one millimetre force a whole new bar off the rack?** This Jira Cloud app helps exhibit fabricators answer that question across jobs. It finds the shortest matching offcut that can save a new bar and identifies exactly which pieces to move.
 
-![Sample calculation with a 600 mm offcut](docs/sample.png)
+[Watch the two-minute demonstration](https://youtu.be/5orplEX6ejo) · [Sample board](docs/sample.png) · [Privacy](PRIVACY.md) · [Evaluation terms](TERMS.md)
+
+![Jira board and Kerfshift Planner agree on the same offcut and work item](docs/jira-rovo.jpg)
+
+**Cloud check, 18 December 2026.** On our Jira Cloud development installation we created three test work items with synthetic dimensions. At 599 mm the board required three new bars. At 600 mm both the board and the Rovo agent returned two new bars and moved CHK-5#2. Rechecking the live jobs produced a picking sheet. The video uses a separate local demonstration of the same calculation.
 
 ## Try it in a minute
 
