@@ -1,0 +1,186 @@
+1
+00:00:00,200 --> 00:00:04,518
+An exhibit shop has six pieces to make.
+Can a one millimeter change
+
+2
+00:00:04,518 --> 00:00:06,967
+really cost an entire bar of aluminum?
+
+3
+00:00:07,567 --> 00:00:12,521
+This is Kerfshift, a stock planner for
+exhibit teams using Jira. Open
+
+4
+00:00:12,521 --> 00:00:15,967
+the editable sample. Each color follows
+one job.
+
+5
+00:00:16,567 --> 00:00:20,990
+Working separately takes three bars.
+Pooling the jobs takes just two.
+
+6
+00:00:20,990 --> 00:00:24,900
+That includes three millimeters of
+allowance for every piece.
+
+7
+00:00:25,500 --> 00:00:29,633
+Now the designer changes the second
+arch piece from five ninety seven to
+
+8
+00:00:29,633 --> 00:00:30,667
+five ninety eight.
+
+9
+00:00:31,267 --> 00:00:36,307
+We are one millimeter over capacity.
+See that nearly empty third bar? We
+
+10
+00:00:36,307 --> 00:00:38,267
+want to keep it on the rack.
+
+11
+00:00:38,867 --> 00:00:43,011
+There is a matching offcut on the
+shelf. Five hundred ninety nine
+
+12
+00:00:43,011 --> 00:00:47,474
+millimeters. Close, but even the
+smallest piece needs six hundred with
+
+13
+00:00:47,474 --> 00:00:48,367
+its allowance.
+
+14
+00:00:48,967 --> 00:00:54,166
+Try six hundred. Now two new bars and
+this offcut are enough. But look
+
+15
+00:00:54,166 --> 00:00:55,800
+closely at what moved.
+
+16
+00:00:56,400 --> 00:01:01,344
+The revised green piece needs six
+hundred and one. So the solver moves a
+
+17
+00:01:01,344 --> 00:01:06,013
+blue piece from the display plinth.
+Five ninety seven plus three. An
+
+18
+00:01:06,013 --> 00:01:06,700
+exact fit.
+
+19
+00:01:07,300 --> 00:01:11,968
+Export the picking sheet. The shop can
+look up each piece by bar, or go
+
+20
+00:01:11,968 --> 00:01:14,467
+back from a job to the stock it needs.
+
+21
+00:01:15,067 --> 00:01:19,721
+For real orders, use the card builder.
+Paste one line in each Jira
+
+22
+00:01:19,721 --> 00:01:24,515
+description. Select open jobs, enter
+usable stock and allowance, and
+
+23
+00:01:24,515 --> 00:01:26,067
+confirm compatibility.
+
+24
+00:01:26,667 --> 00:01:31,379
+Forge reads only the selected jobs,
+with your Jira permissions. If
+
+25
+00:01:31,379 --> 00:01:36,305
+access fails or a job changes between
+checks, the batch stops. Export
+
+26
+00:01:36,305 --> 00:01:37,233
+checks again.
+
+27
+00:01:37,833 --> 00:01:42,087
+The solver checks which groups can move
+to one shorter offcut and still
+
+28
+00:01:42,087 --> 00:01:46,102
+free a bar. It chooses the smallest
+successful length. Up to twelve
+
+29
+00:01:46,102 --> 00:01:47,300
+parts fit the model.
+
+30
+00:01:47,900 --> 00:01:53,198
+These are real Jira work items on our
+development site, with sample
+
+31
+00:01:53,198 --> 00:01:58,655
+dimensions. Five hundred ninety nine
+millimeters still requires three
+
+32
+00:01:58,655 --> 00:01:59,367
+new bars.
+
+33
+00:01:59,967 --> 00:02:05,441
+Now ask the deployed Rovo agent to
+check those jobs at six hundred. Both
+
+34
+00:02:05,441 --> 00:02:10,764
+the board and the agent pick the second
+part of job five. Two new bars
+
+35
+00:02:10,764 --> 00:02:11,600
+are enough.
+
+36
+00:02:12,200 --> 00:02:17,640
+We recheck before export. This is the
+actual picking sheet. The last
+
+37
+00:02:17,640 --> 00:02:23,160
+line puts that piece on the offcut. The
+planner still checks physical
+
+38
+00:02:23,160 --> 00:02:24,600
+stock and tooling.
+
+39
+00:02:25,200 --> 00:02:29,727
+This is a planning estimate. Check
+physical stock and shop constraints
+
+40
+00:02:29,727 --> 00:02:33,867
+before use. Try the one millimeter
+change yourself in Kerfshift.
