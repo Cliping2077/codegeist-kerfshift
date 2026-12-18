@@ -2,7 +2,7 @@
 
 **Can one millimetre force a whole new bar off the rack?** This Jira Cloud app helps exhibit fabricators answer that question across jobs. It finds the shortest matching offcut that can save a new bar and identifies exactly which pieces to move.
 
-[Watch the 2m34s Jira and Rovo demonstration](https://youtu.be/wMq9a8RhbAY) · [English captions](docs/kerfshift.en.srt) · [Sample board](docs/sample.png) · [Privacy](PRIVACY.md) · [Evaluation terms](TERMS.md)
+[Try the interactive sample](https://cliping2077.github.io/codegeist-kerfshift/) · [Watch the 2m34s Jira and Rovo demonstration](https://youtu.be/wMq9a8RhbAY) · [English captions](docs/kerfshift.en.srt) · [Sample board](docs/sample.png) · [Privacy](PRIVACY.md) · [Evaluation terms](TERMS.md)
 
 ![Jira board and Kerfshift Planner agree on the same offcut and work item](docs/jira-rovo.jpg)
 
@@ -16,6 +16,19 @@ Open Apps → Kerfshift on a site with the app installed. The editable sample ru
 2. Click **Try a +1 mm revision**. The entry arch now requires an extra millimetre. Two bars can supply only 6,000 mm of the 6,001 mm batch.
 3. Select **599 mm** and then **600 mm**. The revised arch piece needs 601 mm. A *different* piece, EX-42#2 from the display plinth, needs just 597 + 3. Select **Display plinth** to trace both of its pieces.
 4. Choose **Export plan** for a picking sheet. The sample is labeled. This example consumes the offcut and two new bars. It does not measure cash savings.
+
+### Two more decisions to test
+
+Select a scenario above the sample job queue. Change a length to recalculate the threshold. The public board runs entirely in the browser. The installed app also connects to Jira and Rovo.
+
+- [Two jobs, one offcut](https://cliping2077.github.io/codegeist-kerfshift/#pair). The batch is only 20 mm over two bars. Four 1,450 mm pieces force two 100 mm gaps. Neither gap can take a 110 mm piece. Compare 219 with 220 mm and trace the two parts that must move together.
+- [Published frame sizes](https://cliping2077.github.io/codegeist-kerfshift/#frames). Twelve pieces from three published frame lists occupy 4,446 mm. Try a 452 mm offcut and then 453 mm. The new bars have 5 and 2 mm left. [Sources, assumptions and proof](docs/FRAME_CASE.md). The stock is hypothetical.
+
+On a Rovo-enabled installation ask Kerfshift Planner to run `sample-pair` with 220 mm, or `sample-frames` with 453 mm. Specify a sample explicitly. Use the actual keys and dimensions for live orders.
+
+### When does this help?
+
+We generated 2,000 synthetic batches across four length distributions. Pooling reduced the new bar count in 1,139. With one independently sized matching offcut, 891 batches improved further. These groups overlap. In 465 batches neither helped. Exact packing usually tied a simple decreasing-length heuristic. The useful extra answer is which matching offcut is just long enough. [Inspect and reproduce the independent search](docs/BATCH_STUDY.md) with `node docs/batch-study.mjs --check`. No customer savings are inferred.
 
 ## Plan with Jira
 
@@ -46,6 +59,6 @@ The same [engine](src/reference/engine.mjs) powers the sample, Forge resolver an
 
 ## Build your own development copy
 
-Install Node 24 and the Atlassian Forge CLI. Use a separate Forge app ID. Run `npm ci`, `npm test`, `npm run build`, then `forge register` to replace the manifest ID with your own. Run `forge lint`, `forge deploy -e development` and `forge install -e development` on a Jira test site. The generated bundle lives in `static/board/build`. The frontend needs the Forge bridge in Jira for live access.
+Install Node 24 and the Atlassian Forge CLI. Use a separate Forge app ID. Run `npm ci`, `npm test`, `npm run build`, optionally `node build-preview.mjs` for the standalone page, then `forge register` to replace the manifest ID with your own. Run `forge lint`, `forge deploy -e development` and `forge install -e development` on a Jira test site. The generated bundle lives in `static/board/build`. The frontend needs the Forge bridge in Jira for live access.
 
 Created for Codegeist 2026, Apps for Specialized Industries. AI assistance was used for implementation, test design and documentation. The product examples are synthetic.

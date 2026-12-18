@@ -1,7 +1,7 @@
 export function describe(plan,rem){
   const {minOffcutMm:min,rescueIds:ids,offcutGain:done}=plan;
   const items=ids.join(' + ');
-  if(done)return ['Keep one new bar on the rack',items+' moves to the '+rem+' mm offcut. The shortest match is '+min+' mm.'];
+  if(done)return ['Keep one new bar on the rack',items+(ids.length===1?' moves':' move')+' to the '+rem+' mm offcut. The shortest match is '+min+' mm.'];
   if(min)return ['Find '+min+' mm of '+plan.sku,(rem?'The selected offcut is '+(min-rem)+' mm short. ':'')+'Move '+items+' to a matching offcut to use one fewer new bar.'];
   return [plan.remainderMm?'The best count for this batch':'Every millimetre is allocated','No single offcut shorter than a new bar can reduce this count.'];
 }

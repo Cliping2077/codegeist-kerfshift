@@ -1,7 +1,7 @@
 import React,{useState,useEffect,useRef} from 'react';
 import {sheet,describe,errors} from './plan.mjs';
-import {initial,preview,liveArgs,requests,samePlan,card} from './inputs.mjs';
-const names=['Entry arch','Display plinth','Light box'];
+import {initial,preview,liveArgs,requests,samePlan,card,offcutOptions,editedField} from './inputs.mjs';
+import {cases,scenario} from '../src/scenarios.mjs';
 const fmt=n=>n.toLocaleString('en-US');
 function Field({label,value,on,max=5,hint='',numeric=true}){
  return <label>{label}<input type="text" inputMode={numeric?'numeric':'text'} value={value} maxLength={max} onChange={e=>on(e.target.value)} placeholder={hint} autoComplete="off" spellCheck="false"/></label>
@@ -72,8 +72,8 @@ function Export({value,close}){
  return <dialog ref={dialog} onClose={close} aria-label="Picking sheet"><div className="row"><h2>Picking sheet</h2><button onClick={close}>Close ×</button></div>
  <textarea readOnly aria-label="Plan text" onFocus={e=>e.target.select()} value={value}/><Copy value={value} title="Copy plan"/></dialog>
 }
-export default function Board({fetchPlan,openJob}){
- const [live,L]=useState(false),[f,F]=useState(initial),[mark,M]=useState(''),[saved,S]=useState(null),[waiting,W]=useState(false),[note,N]=useState(''),[out,O]=useState('');
+export default function Board({fetchPlan,openJob,standalone=false,start='exhibit'}){
+ const [live,L]=useState(false),[f,F]=useState(()=>initial(false,start)),[mark,M]=useState(''),[saved,S]=useState(null),[waiting,W]=useState(false),[note,N]=useState(''),[out,O]=useState('');
  const req=useRef(requests());
  const result=live?saved:preview(f),p=result?.plan;
  const pick=k=>M(k===mark?'':k);
@@ -99,27 +99,35 @@ export default function Board({fetchPlan,openJob}){
    else N('The plan changed. Review the new layout before exporting again.');
   }
  }
- const field=(label,k,hint='',numeric=true,max=5)=><Field {...{label,hint,numeric,max}} value={f[k]} on={v=>reset({[k]:k==='sku'?v.toUpperCase():v})}/>;
+ const field=(label,k,hint='',numeric=true,max=5)=><Field {...{label,hint,numeric,max}} value={f[k]} on={v=>reset(editedField(f,k,v))}/>;
  const extra=f.parts[0]?.[1]==='598';
+ const fixture=scenario(f.kind),names=cases[f.kind].labels;
+ const original=!live && String(fixture.stockMm)===f.stock && f.fee==='3' && fixture.jobs.every((j,i)=>j.mm.every((n,k)=>String(n)===f.parts[i][k]));
+ const defaults=original && f.kind!=='exhibit';
+ const options=offcutOptions(f,p);
  const adjust=(i,j,v)=>reset({parts:f.parts.map((a,r)=>a.map((s,c)=>i===r&&j===c?v:s))});
  return <main>
  <header><div className="brand"><img alt="" src="icon.svg" width="36" height="36"/>Kerfshift</div>
- <nav><button aria-pressed={!live} onClick={()=>!live||mode(false)}>Sample workshop</button><button aria-pressed={live} onClick={()=>live||mode(true)}>Use Jira jobs</button></nav></header>
- <div className="title row"><div><small>{live?'JIRA  /  READ ONLY':'SAMPLE  /  EXHIBIT FABRICATION'}</small><h1>{live?'Plan a production batch':'Exhibit rail planner'}</h1></div><button onClick={()=>mode(live)}>↺ Reset</button></div>
+ {standalone?<nav className="demo"><span>Sample only · No Jira access</span><a href="https://youtu.be/wMq9a8RhbAY">Cloud demo</a><a href="https://github.com/Cliping2077/codegeist-kerfshift">Source</a></nav>:<nav><button aria-pressed={!live} onClick={()=>!live||mode(false)}>Sample workshop</button><button aria-pressed={live} onClick={()=>live||mode(true)}>Use Jira jobs</button></nav>}</header>
+ <div className="title row"><div><small>{live?'JIRA  /  READ ONLY':f.kind==='frames'?'SAMPLE  /  MODELED STOCK':'SAMPLE  /  EXHIBIT FABRICATION'}</small><h1>{live?'Plan a production batch':f.kind==='frames'?'Frame extrusion planner':'Exhibit rail planner'}</h1></div><button onClick={()=>reset(initial(live,f.kind))}>↺ Reset</button></div>
  <div className="grid"><aside>
  <section><h2>{live?'Jira jobs':'Job queue'}</h2>
  {live?<>{field('Open work item keys','keys','JOB-1, JOB-2',false,160)}<p>Up to six jobs from one project. Each needs a RAIL/1 paragraph. Use up to twelve parts total.</p><Builder/></>:<>
- <p>Edit finished lengths in mm. Select a job to follow its pieces across bars.</p>
- {f.parts.map((a,i)=><div key={i} className="job"><button aria-pressed={mark==='EX-'+(41+i)} onClick={()=>pick('EX-'+(41+i))}><i className={'c'+i}/>{names[i]}<small>EX-{41+i}</small></button>
+ <select className="scenario" aria-label="Sample scenario" value={f.kind} onChange={e=>reset(initial(false,e.target.value))}>
+ {Object.entries(cases).map(([value,c])=><option key={value} value={value}>{c.name}</option>)}</select>
+ <p>{f.kind==='frames'?'12 lengths from three published frame kits. Stock and allowances are illustrative.':f.kind==='pair'?'Can two jobs share a single offcut? Edit any finished length to test a different fit.':'Edit finished lengths in mm. Select a job to follow its pieces across bars.'}</p>
+ {f.parts.map((a,i)=><div key={i} className={'job'+(a.length===4?' four':'')}><button aria-pressed={mark===fixture.jobs[i].key} onClick={()=>pick(fixture.jobs[i].key)}><i className={'c'+i}/>{names[i]}<small>{fixture.jobs[i].key}</small></button>
  {a.map((s,j)=><input key={j} aria-label={names[i]+' part '+(j+1)} inputMode="numeric" maxLength={5} value={s} onChange={e=>adjust(i,j,e.target.value)}/>)}</div>)}
- <button className="try" onClick={()=>adjust(0,1,extra?'597':'598')}>{extra?'Undo revision · 598 → 597':'Try a +1 mm revision · 597 → 598'}</button></>}
+ {f.kind==='exhibit'&&<button className="try" onClick={()=>adjust(0,1,extra?'597':'598')}>{extra?'Undo revision · 598 → 597':f.parts[0][1]==='597'?'Try a +1 mm revision · 597 → 598':'Set entry arch part 2 to 598 mm'}</button>}
+ {f.kind==='frames'&&<details><summary>Where did these sizes come from?</summary><p>Four unmachined lengths per size from the Jelineq and SPOOL3D Voron 2.4 listings. This model assumes compatible raw stock from one shop. The suppliers’ finishes differ.</p>{standalone&&<a href="https://github.com/Cliping2077/codegeist-kerfshift/blob/main/docs/FRAME_CASE.md">Sources and calculations</a>}</details>}</>}
  </section>
  <section><h2>Stock settings <small>mm</small></h2>
  <div className="pair">{field('Usable bar','stock','3000')}{field('Per part','fee','3')}</div>
  <p>Use the net length after trimming. Include the cut allowance for every part.</p>
  {live?<div className="pair">{field('Offcut (optional)','rem')}{field('Offcut profile','sku','',false,24)}</div>:<>
- {field('Matching offcut · AL20-BK','rem','None')}
- <div className="chips">{['','599','600'].map(s=><button key={s} aria-pressed={s===f.rem} onClick={()=>reset({rem:s})}>{s?s+' mm':'None'}</button>)}</div></>}
+ {field('Matching offcut · '+f.sku,'rem','None')}
+ <div className="chips">{options.map(s=><button key={s} aria-pressed={s===f.rem} onClick={()=>reset({rem:s})}>{s?s+' mm':'None'}</button>)}</div>
+ {defaults&&<p className="explain">{f.kind==='pair'?'Just 20 mm over. Four 1,450 mm pieces leave two 100 mm gaps. Neither fits a 110 mm piece. Both short pieces must move.':'The batch exceeds two bars by 446 mm. A 452 mm offcut fits at most 433 mm of pieces. The next size is 450 + 3 mm.'}</p>}</>}
  {live&&<><label className="check"><input type="checkbox" checked={f.confirmed} onChange={e=>reset({confirmed:e.target.checked})}/>I verified compatible material, profile, finish and production window.</label><button className="primary wide" disabled={waiting} onClick={()=>check()}>Check Jira jobs</button></>}
  </section></aside>
  <div className="workspace">{note&&<p className="warn" role="status">{note}</p>}

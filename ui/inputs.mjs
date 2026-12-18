@@ -1,5 +1,18 @@
-import {sample,solve,parseCard,PlanError} from '../src/reference/engine.mjs';
-export const initial=(live=false)=>({stock:live?'':'3000',fee:live?'':'3',rem:'',sku:live?'':'AL20-BK',keys:'',confirmed:false,parts:live?[]:sample().jobs.map(j=>j.mm.map(String))});
+import {solve,parseCard,PlanError} from '../src/reference/engine.mjs';
+import {scenario} from '../src/scenarios.mjs';
+export function initial(live=false,kind='exhibit'){
+ const input=scenario(kind);
+ return {kind,stock:live?'':String(input.stockMm),fee:live?'':String(input.kerfMm),rem:'',sku:live?'':input.jobs[0].sku,keys:'',confirmed:false,parts:live?[]:input.jobs.map(j=>j.mm.map(String))};
+}
+export function editedField(f,key,value){
+ return {...f,[key]:key==='sku'?value.toUpperCase():value,confirmed:false};
+}
+export function offcutOptions(f,p){
+ if(!p)return [''];
+ const n=p.minOffcutMm;
+ if(n)return n===1?['','1']:['',String(n-1),String(n)];
+ return f.kind==='exhibit'&&f.stock==='3000'&&f.fee==='3'?['','599','600']:[''];
+}
 function mm(s,code){
  if(!/^(0|[1-9][0-9]{0,4})$/.test(s))throw new PlanError(code);
  return Number(s);
@@ -19,7 +32,7 @@ export function settings(f){
 export function preview(f){
  try{
   const {stockMm,kerfMm,offcutMm}=settings(f);
-  const {jobs,offcut}=sample(0,offcutMm??null);
+  const {jobs,offcut}=scenario(f.kind,offcutMm??null);
   return {ok:true,source:'SAMPLE',plan:solve({stockMm,kerfMm,offcut,jobs:jobs.map((j,i)=>({...j,mm:f.parts[i].map(s=>mm(s,'LENGTH'))}))})};
  }catch(e){return {ok:false,code:e.code}}
 }

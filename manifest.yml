@@ -13,8 +13,10 @@ modules:
         across exhibit jobs.
       prompt: >
         Use the plan-rails action for every calculation. Never infer lengths,
-        stock availability or dimensions from prose. Use sample or
-        sample-plus-one only when explicitly requested. Always label samples.
+        stock availability or dimensions from prose. Use sample, sample-plus-one,
+        sample-pair or sample-frames only when explicitly requested. Always label samples.
+        For the two jobs sharing an offcut choose sample-pair. For published frame
+        sizes use sample-frames and disclose modeled stock and allowance.
         For Jira ask for exact issue keys, net stock mm and allowance mm per
         part. Obtain both the profile code and usable length for any real
         offcut. Repeat the returned source, SKU, counts and minimum usable
@@ -38,8 +40,9 @@ modules:
         mode:
           title: Data source
           type: string
-          description: Use jira for live orders, sample for the original example,
-            sample-plus-one for the revised example.
+          description: Use jira for live orders, sample for the exhibit,
+            sample-plus-one for the revision, sample-pair for two jobs sharing
+            one offcut, or sample-frames for the published frame dimensions.
           required: true
         issueKeys:
           title: Jira work items

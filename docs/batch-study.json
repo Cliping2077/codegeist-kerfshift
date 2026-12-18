@@ -1,0 +1,417 @@
+{
+  "study": "Synthetic batches v1",
+  "seed": 20261219,
+  "stocks": [
+    100,
+    3000,
+    6000,
+    20000,
+    "random"
+  ],
+  "profiles": [
+    "uniform",
+    "short",
+    "long",
+    "catalogue"
+  ],
+  "sizes": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "repeats": 25,
+  "engineSha256LF": "25131879612b367331a083f2a2102c3c67c1282ddc0c60f979940d8ec6a9df6b",
+  "inputSha256": "d3066895e0340fb0a29ec66b36a65f70b9499742a4d09765e62ca6c6b1be9dc6",
+  "checks": {
+    "batches": 2000,
+    "layouts": 13923,
+    "thresholdPairs": 1998,
+    "noShortcut": 2
+  },
+  "totals": {
+    "cases": 2000,
+    "separate": 11648,
+    "pooled": 9758,
+    "withOffcut": 8867,
+    "heuristic": 9767,
+    "heuristicWithOffcut": 8880,
+    "noGain": 465,
+    "poolingWins": 1139,
+    "offcutWins": 891,
+    "ffdGaps": 9,
+    "ffdWithOffcutGaps": 13,
+    "noUsefulOffcut": 2,
+    "quarterWins": 177,
+    "halfWins": 656,
+    "threeQuarterWins": 1697
+  },
+  "byProfile": {
+    "uniform": {
+      "cases": 500,
+      "separate": 2866,
+      "pooled": 2325,
+      "withOffcut": 2091,
+      "heuristic": 2326,
+      "heuristicWithOffcut": 2093,
+      "noGain": 68,
+      "poolingWins": 354,
+      "offcutWins": 234,
+      "ffdGaps": 1,
+      "ffdWithOffcutGaps": 2,
+      "noUsefulOffcut": 0,
+      "quarterWins": 40,
+      "halfWins": 228,
+      "threeQuarterWins": 403
+    },
+    "short": {
+      "cases": 500,
+      "separate": 1922,
+      "pooled": 1066,
+      "withOffcut": 837,
+      "heuristic": 1074,
+      "heuristicWithOffcut": 847,
+      "noGain": 25,
+      "poolingWins": 438,
+      "offcutWins": 229,
+      "ffdGaps": 8,
+      "ffdWithOffcutGaps": 10,
+      "noUsefulOffcut": 1,
+      "quarterWins": 106,
+      "halfWins": 256,
+      "threeQuarterWins": 386
+    },
+    "long": {
+      "cases": 500,
+      "separate": 3750,
+      "pooled": 3750,
+      "withOffcut": 3559,
+      "heuristic": 3750,
+      "heuristicWithOffcut": 3559,
+      "noGain": 309,
+      "poolingWins": 0,
+      "offcutWins": 191,
+      "ffdGaps": 0,
+      "ffdWithOffcutGaps": 0,
+      "noUsefulOffcut": 0,
+      "quarterWins": 0,
+      "halfWins": 0,
+      "threeQuarterWins": 481
+    },
+    "catalogue": {
+      "cases": 500,
+      "separate": 3110,
+      "pooled": 2617,
+      "withOffcut": 2380,
+      "heuristic": 2617,
+      "heuristicWithOffcut": 2381,
+      "noGain": 63,
+      "poolingWins": 347,
+      "offcutWins": 237,
+      "ffdGaps": 0,
+      "ffdWithOffcutGaps": 1,
+      "noUsefulOffcut": 1,
+      "quarterWins": 31,
+      "halfWins": 172,
+      "threeQuarterWins": 427
+    }
+  },
+  "bySize": {
+    "3": {
+      "cases": 500,
+      "separate": 1397,
+      "pooled": 1072,
+      "withOffcut": 859,
+      "heuristic": 1072,
+      "heuristicWithOffcut": 859,
+      "noGain": 144,
+      "poolingWins": 249,
+      "offcutWins": 213,
+      "ffdGaps": 0,
+      "ffdWithOffcutGaps": 0,
+      "noUsefulOffcut": 2,
+      "quarterWins": 31,
+      "halfWins": 136,
+      "threeQuarterWins": 391
+    },
+    "6": {
+      "cases": 500,
+      "separate": 2543,
+      "pooled": 1988,
+      "withOffcut": 1766,
+      "heuristic": 1992,
+      "heuristicWithOffcut": 1769,
+      "noGain": 110,
+      "poolingWins": 303,
+      "offcutWins": 222,
+      "ffdGaps": 4,
+      "ffdWithOffcutGaps": 3,
+      "noUsefulOffcut": 0,
+      "quarterWins": 45,
+      "halfWins": 182,
+      "threeQuarterWins": 430
+    },
+    "9": {
+      "cases": 500,
+      "separate": 3380,
+      "pooled": 2873,
+      "withOffcut": 2645,
+      "heuristic": 2875,
+      "heuristicWithOffcut": 2651,
+      "noGain": 108,
+      "poolingWins": 287,
+      "offcutWins": 228,
+      "ffdGaps": 2,
+      "ffdWithOffcutGaps": 6,
+      "noUsefulOffcut": 0,
+      "quarterWins": 45,
+      "halfWins": 156,
+      "threeQuarterWins": 433
+    },
+    "12": {
+      "cases": 500,
+      "separate": 4328,
+      "pooled": 3825,
+      "withOffcut": 3597,
+      "heuristic": 3828,
+      "heuristicWithOffcut": 3601,
+      "noGain": 103,
+      "poolingWins": 300,
+      "offcutWins": 228,
+      "ffdGaps": 3,
+      "ffdWithOffcutGaps": 4,
+      "noUsefulOffcut": 0,
+      "quarterWins": 56,
+      "halfWins": 182,
+      "threeQuarterWins": 443
+    }
+  },
+  "byStock": {
+    "100": {
+      "cases": 400,
+      "separate": 2375,
+      "pooled": 2028,
+      "withOffcut": 1860,
+      "heuristic": 2032,
+      "heuristicWithOffcut": 1863,
+      "noGain": 94,
+      "poolingWins": 232,
+      "offcutWins": 168,
+      "ffdGaps": 4,
+      "ffdWithOffcutGaps": 3,
+      "noUsefulOffcut": 1,
+      "quarterWins": 32,
+      "halfWins": 136,
+      "threeQuarterWins": 327
+    },
+    "3000": {
+      "cases": 400,
+      "separate": 2330,
+      "pooled": 1958,
+      "withOffcut": 1770,
+      "heuristic": 1958,
+      "heuristicWithOffcut": 1772,
+      "noGain": 96,
+      "poolingWins": 219,
+      "offcutWins": 188,
+      "ffdGaps": 0,
+      "ffdWithOffcutGaps": 2,
+      "noUsefulOffcut": 0,
+      "quarterWins": 38,
+      "halfWins": 125,
+      "threeQuarterWins": 349
+    },
+    "6000": {
+      "cases": 400,
+      "separate": 2296,
+      "pooled": 1911,
+      "withOffcut": 1726,
+      "heuristic": 1914,
+      "heuristicWithOffcut": 1730,
+      "noGain": 89,
+      "poolingWins": 230,
+      "offcutWins": 185,
+      "ffdGaps": 3,
+      "ffdWithOffcutGaps": 4,
+      "noUsefulOffcut": 0,
+      "quarterWins": 39,
+      "halfWins": 148,
+      "threeQuarterWins": 338
+    },
+    "20000": {
+      "cases": 400,
+      "separate": 2314,
+      "pooled": 1918,
+      "withOffcut": 1736,
+      "heuristic": 1919,
+      "heuristicWithOffcut": 1738,
+      "noGain": 88,
+      "poolingWins": 230,
+      "offcutWins": 182,
+      "ffdGaps": 1,
+      "ffdWithOffcutGaps": 2,
+      "noUsefulOffcut": 1,
+      "quarterWins": 35,
+      "halfWins": 124,
+      "threeQuarterWins": 342
+    },
+    "random": {
+      "cases": 400,
+      "separate": 2333,
+      "pooled": 1943,
+      "withOffcut": 1775,
+      "heuristic": 1944,
+      "heuristicWithOffcut": 1777,
+      "noGain": 98,
+      "poolingWins": 228,
+      "offcutWins": 168,
+      "ffdGaps": 1,
+      "ffdWithOffcutGaps": 2,
+      "noUsefulOffcut": 0,
+      "quarterWins": 33,
+      "halfWins": 123,
+      "threeQuarterWins": 341
+    }
+  },
+  "examples": {
+    "poolingWins": {
+      "batch": 1,
+      "stock": 100,
+      "kerfMm": 2,
+      "jobs": [
+        [
+          22
+        ],
+        [
+          32,
+          80
+        ]
+      ],
+      "offcutMm": 97,
+      "threshold": 58,
+      "separate": 3,
+      "pooled": 2,
+      "withOffcut": 1,
+      "heuristic": 2,
+      "heuristicWithOffcut": 1
+    },
+    "offcutWins": {
+      "batch": 1,
+      "stock": 100,
+      "kerfMm": 2,
+      "jobs": [
+        [
+          22
+        ],
+        [
+          32,
+          80
+        ]
+      ],
+      "offcutMm": 97,
+      "threshold": 58,
+      "separate": 3,
+      "pooled": 2,
+      "withOffcut": 1,
+      "heuristic": 2,
+      "heuristicWithOffcut": 1
+    },
+    "noGain": {
+      "batch": 10,
+      "stock": 100,
+      "kerfMm": 11,
+      "jobs": [
+        [
+          70
+        ],
+        [
+          54,
+          55
+        ]
+      ],
+      "offcutMm": 16,
+      "threshold": 65,
+      "separate": 3,
+      "pooled": 3,
+      "withOffcut": 3,
+      "heuristic": 3,
+      "heuristicWithOffcut": 3
+    },
+    "noUsefulOffcut": {
+      "batch": 122,
+      "stock": 100,
+      "kerfMm": 13,
+      "jobs": [
+        [
+          34
+        ],
+        [
+          26
+        ],
+        [
+          1
+        ]
+      ],
+      "offcutMm": 7,
+      "threshold": null,
+      "separate": 3,
+      "pooled": 1,
+      "withOffcut": 1,
+      "heuristic": 1,
+      "heuristicWithOffcut": 1
+    },
+    "ffdGaps": {
+      "batch": 133,
+      "stock": 100,
+      "kerfMm": 17,
+      "jobs": [
+        [
+          14
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          14,
+          6,
+          29
+        ]
+      ],
+      "offcutMm": 69,
+      "threshold": 96,
+      "separate": 3,
+      "pooled": 2,
+      "withOffcut": 2,
+      "heuristic": 3,
+      "heuristicWithOffcut": 2
+    },
+    "ffdWithOffcutGaps": {
+      "batch": 152,
+      "stock": 100,
+      "kerfMm": 11,
+      "jobs": [
+        [
+          5,
+          25,
+          3,
+          26
+        ],
+        [
+          25,
+          35,
+          14,
+          7,
+          29
+        ]
+      ],
+      "offcutMm": 73,
+      "threshold": 70,
+      "separate": 4,
+      "pooled": 3,
+      "withOffcut": 2,
+      "heuristic": 3,
+      "heuristicWithOffcut": 3
+    }
+  }
+}
