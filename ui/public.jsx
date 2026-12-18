@@ -2,9 +2,12 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import Board from './Board.jsx';
 
-const start=({frames:'frames',pair:'pair'})[location.hash.slice(1)] || 'exhibit';
-createRoot(document.getElementById('root')).render(<>
- <Board standalone start={typeof start==='string'?start:'exhibit'}/>
+const root=createRoot(document.getElementById('root'));
+function showSample(){
+ const hash=location.hash.slice(1);
+ const start=hash==='frames'||hash==='pair'?hash:'exhibit';
+ root.render(<>
+ <Board key={start} standalone start={start}/>
  <div className="evidence">
   <h2>What changes a stock decision?</h2>
   <p>In 2,000 synthetic batches, pooling reduced the new bar count in 1,139. A matching offcut helped in 891, including some of those same batches. In 465, neither helped. Actual stock and order patterns vary.</p>
@@ -13,3 +16,6 @@ createRoot(document.getElementById('root')).render(<>
   <a href="https://github.com/Cliping2077/codegeist-kerfshift#plan-with-jira">Plan with Jira and Rovo</a>
  </div>
 </>);
+}
+window.addEventListener('hashchange',showSample);
+showSample();

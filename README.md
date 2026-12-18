@@ -21,7 +21,7 @@ Open Apps → Kerfshift on a site with the app installed. The editable sample ru
 
 Select a scenario above the sample job queue. Change a length to recalculate the threshold. The public board runs entirely in the browser. The installed app also connects to Jira and Rovo.
 
-- [Two jobs, one offcut](https://cliping2077.github.io/codegeist-kerfshift/#pair). The batch is only 20 mm over two bars. Four 1,450 mm pieces force two 100 mm gaps. Neither gap can take a 110 mm piece. Compare 219 with 220 mm and trace the two parts that must move together.
+- [Two jobs share an offcut](https://cliping2077.github.io/codegeist-kerfshift/#pair). Three jobs exceed two bars by 20 mm. Including allowances, four 1,450 mm pieces leave two 100 mm gaps. Neither takes a 110 mm piece. Compare 219 and 220 mm. Trace EX-41#2 and EX-42#2 on the same offcut.
 - [Published frame sizes](https://cliping2077.github.io/codegeist-kerfshift/#frames). Twelve pieces from three published frame lists occupy 4,446 mm. Try a 452 mm offcut and then 453 mm. The new bars have 5 and 2 mm left. [Sources, assumptions and proof](docs/FRAME_CASE.md). The stock is hypothetical.
 
 On a Rovo-enabled installation ask Kerfshift Planner to run `sample-pair` with 220 mm, or `sample-frames` with 453 mm. Specify a sample explicitly. Use the actual keys and dimensions for live orders.
@@ -40,7 +40,10 @@ RAIL/1 AL20-BK 1497,597
 RAIL/1 AL20-BK 897,597
 ```
 
-Select **Use Jira jobs**. Enter the actual keys separated by commas, 3000 usable mm per bar, 3 mm per piece and optionally one offcut with its SKU. Check physical compatibility, then select **Check Jira jobs**. Click a job in the plan to navigate to its work item. Change the first job's second part to 598 in Jira and recheck. **Recheck & export** compares the new result with the displayed plan. If different, review the new layout and export again. A closed, unreadable, malformed or incompatible job stops the entire batch.
+1. Select **Use Jira jobs**. Enter your three keys separated by commas, **3000** in **Usable bar** and **3** in **Per part**. Leave both offcut fields blank. Confirm compatibility and select **Check Jira jobs**. Expect two new bars.
+2. Select the first job key in the layout, then **Open job**. Change its 597 to 598 in Jira and save. Return to Kerfshift, reconfirm compatibility and select **Check Jira jobs**. Expect three new bars.
+3. Enter **600** in **Offcut** and **AL20-BK** in **Offcut profile**. Reconfirm compatibility and select **Check Jira jobs** again. Expect two new bars plus one offcut. Either remaining 597 mm piece may move depending on the keys.
+4. Select **Recheck & export**. If the plan changed, review the new layout and export again. A closed, unreadable, malformed or incompatible job stops the entire batch.
 
 On sites with Rovo enabled, ask **Kerfshift Planner** to run the sample plus one millimetre with a 600 mm offcut. For live plans provide keys, net bar length, allowance and any offcut SKU and length. The `plan-rails` action computes the figures. Check the board before relying on generated prose.
 

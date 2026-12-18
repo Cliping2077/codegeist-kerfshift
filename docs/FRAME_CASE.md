@@ -22,7 +22,7 @@ RAIL/1 FRAME-2020 400,400,380,290
 RAIL/1 FRAME-2020 450,450,430,340
 ```
 
-Plan the jobs together. Try a matching **452 mm** offcut, then **453 mm**. The first plan needs three new bars. The second uses two new bars and consumes the offcut. Look for `FR-350#1`, one of the two 450 mm pieces.
+Plan the jobs together. Try a matching **452 mm** offcut, then **453 mm**. In Jira, enter `FRAME-2020` in **Offcut profile**, reconfirm compatibility and select **Check Jira jobs** after each change. The first plan needs three new bars. The second uses two new bars and consumes the offcut. Look for the first 450 mm piece on the 350 mm job. Its sample ID is `FR-350#1`. In Jira, look for your own job key followed by `#1`.
 
 ## Check the minimum by hand
 

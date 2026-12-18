@@ -18,6 +18,11 @@ test('The public preview is self-contained and offers no Jira access controls',(
  assert.match(html,/Source/);
  assert.match(html,/Two jobs/);
  assert.match(html,/Frame kits/);
+ const pair=render({standalone:true,start:'pair'});
+ assert.match(pair,/Three jobs/);
+ const frames=render({standalone:true,start:'frames'});
+ assert.match(frames,/without drilling or tapping labels/);
+ assert.ok(!frames.includes('unmachined'));
 });
 test('The installed app keeps the original first-minute path and editable examples',()=>{
  const html=render({});

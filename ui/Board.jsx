@@ -82,7 +82,7 @@ export default function Board({fetchPlan,openJob,standalone=false,start='exhibit
  }
  function mode(v){reset(initial(v));L(v)}
  useEffect(()=>{
-  const invalidate=()=>{if(live&&document.hidden)reset({confirmed:false},'Return to Jira and verify the batch again.')};
+  const invalidate=()=>{if(live&&document.hidden)reset({confirmed:false},'Plan cleared while you were away. Reconfirm compatibility and select Check Jira jobs.')};
   document.addEventListener('visibilitychange',invalidate);
   return ()=>{document.removeEventListener('visibilitychange',invalidate);req.current.cancel()};
  },[live]);
@@ -115,11 +115,11 @@ export default function Board({fetchPlan,openJob,standalone=false,start='exhibit
  {live?<>{field('Open work item keys','keys','JOB-1, JOB-2',false,160)}<p>Up to six jobs from one project. Each needs a RAIL/1 paragraph. Use up to twelve parts total.</p><Builder/></>:<>
  <select className="scenario" aria-label="Sample scenario" value={f.kind} onChange={e=>reset(initial(false,e.target.value))}>
  {Object.entries(cases).map(([value,c])=><option key={value} value={value}>{c.name}</option>)}</select>
- <p>{f.kind==='frames'?'12 lengths from three published frame kits. Stock and allowances are illustrative.':f.kind==='pair'?'Can two jobs share a single offcut? Edit any finished length to test a different fit.':'Edit finished lengths in mm. Select a job to follow its pieces across bars.'}</p>
+ <p>{f.kind==='frames'?'12 lengths from three published frame kits. Stock and allowances are illustrative.':f.kind==='pair'?'Three jobs. Can two of them share one offcut? Edit a length to test another fit.':'Edit finished lengths in mm. Select a job to follow its pieces across bars.'}</p>
  {f.parts.map((a,i)=><div key={i} className={'job'+(a.length===4?' four':'')}><button aria-pressed={mark===fixture.jobs[i].key} onClick={()=>pick(fixture.jobs[i].key)}><i className={'c'+i}/>{names[i]}<small>{fixture.jobs[i].key}</small></button>
  {a.map((s,j)=><input key={j} aria-label={names[i]+' part '+(j+1)} inputMode="numeric" maxLength={5} value={s} onChange={e=>adjust(i,j,e.target.value)}/>)}</div>)}
  {f.kind==='exhibit'&&<button className="try" onClick={()=>adjust(0,1,extra?'597':'598')}>{extra?'Undo revision · 598 → 597':f.parts[0][1]==='597'?'Try a +1 mm revision · 597 → 598':'Set entry arch part 2 to 598 mm'}</button>}
- {f.kind==='frames'&&<details><summary>Where did these sizes come from?</summary><p>Four unmachined lengths per size from the Jelineq and SPOOL3D Voron 2.4 listings. This model assumes compatible raw stock from one shop. The suppliers’ finishes differ.</p>{standalone&&<a href="https://github.com/Cliping2077/codegeist-kerfshift/blob/main/docs/FRAME_CASE.md">Sources and calculations</a>}</details>}</>}
+ {f.kind==='frames'&&<details><summary>Where did these sizes come from?</summary><p>We used four pieces per size listed without drilling or tapping labels in the Jelineq and SPOOL3D Voron 2.4 kits. This model assumes compatible raw stock from one shop. The suppliers’ finishes differ.</p>{standalone&&<a href="https://github.com/Cliping2077/codegeist-kerfshift/blob/main/docs/FRAME_CASE.md">Sources and calculations</a>}</details>}</>}
  </section>
  <section><h2>Stock settings <small>mm</small></h2>
  <div className="pair">{field('Usable bar','stock','3000')}{field('Per part','fee','3')}</div>
