@@ -26,6 +26,19 @@ Select a scenario above the sample job queue. Change a length to recalculate the
 
 On a Rovo-enabled installation ask Kerfshift Planner to run `sample-pair` with 220 mm, or `sample-frames` with 453 mm. Specify a sample explicitly. Use the actual keys and dimensions for live orders.
 
+### How to cross-check the agent
+
+Try this in a new conversation with **Kerfshift Planner**. Both requests use built-in samples.
+
+> Use plan-rails twice. Run sample-pair with a 220 mm offcut and sample-frames with a 453 mm offcut. For each, report the SKU, total length including allowances, minimum useful offcut, number of new bars and IDs of the moved pieces.
+
+| Sample | Profile | Total | Shortest useful offcut | New bars | Moves to the offcut |
+|---|---|---:|---:|---:|---|
+| sample-pair | AL20-BK | 6,020 mm | 220 mm | 2 | EX-41#2 and EX-42#2 |
+| sample-frames | FRAME-2020 | 4,446 mm | 453 mm | 2 | FR-350#1 |
+
+Compare the answer with the editable sample board. Reduce either offcut by 1 mm and the batch will require a third new bar. A sample never uses Jira data. [Rovo can add page context to an action](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-action/). The sample handler ignores that context and rejects live job keys, profile overrides or stock settings. Run `node --test tests/scenarios.test.mjs` to repeat the comparison with synthetic page metadata and a Jira reader that counts any attempted calls.
+
 ### When does this help?
 
 We generated 2,000 synthetic batches across four length distributions. Pooling reduced the new bar count in 1,139. With one independently sized matching offcut, 891 batches improved further. These groups overlap. In 465 batches neither helped. Exact packing usually tied a simple decreasing-length heuristic. The useful extra answer is which matching offcut is just long enough. [Inspect and reproduce the independent search](docs/BATCH_STUDY.md) with `node docs/batch-study.mjs --check`. No customer savings are inferred.

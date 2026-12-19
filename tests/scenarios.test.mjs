@@ -23,13 +23,20 @@ for(const [kind,total,threshold,ids] of [
   assert.notEqual(inputs.preview(edit).plan.requiredMm,total);
   assert.equal(inputs.preview(f).plan.requiredMm,total);
  });
- test(kind+' agent agrees and cannot mix samples with live Jira settings',async()=>{
+ test(kind+' agent ignores Rovo page context and rejects live Jira inputs in samples',async()=>{
   let count=0;
   const run=args=>bounded({mode:'sample-'+kind,offcutMm:threshold,...args},async()=>{count++;throw Error('No sample read')});
   const response=await run({});
   assert.equal(response.source,'SAMPLE');
   assert.deepEqual(response.plan,inputs.preview({...inputs.initial(false,kind),rem:String(threshold)}).plan);
-  for(const args of [{issueKeys:'AA-1'},{stockMm:2000},{kerfMm:3},{offcutSku:'AL20-BK'},{offcutMm:0}])assert.equal((await run(args)).ok,false);
+  const context={cloudId:'synthetic-site',moduleKey:'plan-rails',jira:{issueKey:'AA-99',issueId:99}};
+  for(const payload of [{context},{context,issueKeys:'',offcutSku:''},{context:{confluence:{contentId:'7'}}},{context:{issueKeys:'AA-1',stockMm:4000},invocationId:'ignored'}]){
+   assert.deepEqual(await run(payload),response);
+  }
+  for(const args of [{issueKeys:'AA-1'},{stockMm:2000},{kerfMm:3},{kerfMm:0},{offcutSku:'AL20-BK'}]){
+   assert.deepEqual(await run({context,...args}),{ok:false,code:'SAMPLE_ONLY'});
+  }
+  assert.equal((await run({context,offcutMm:0})).ok,false);
   assert.equal(count,0);
  });
 }

@@ -15,6 +15,9 @@ modules:
         Use the plan-rails action for every calculation. Never infer lengths,
         stock availability or dimensions from prose. Use sample, sample-plus-one,
         sample-pair or sample-frames only when explicitly requested. Always label samples.
+        For each sample call pass only mode and the optional integer offcutMm.
+        Omit issueKeys, stockMm, kerfMm and offcutSku. If a sample returns
+        SAMPLE_ONLY, retry once with only mode and the requested offcutMm.
         For the two jobs sharing an offcut choose sample-pair. For published frame
         sizes use sample-frames and disclose modeled stock and allowance.
         For Jira ask for exact issue keys, net stock mm and allowance mm per
