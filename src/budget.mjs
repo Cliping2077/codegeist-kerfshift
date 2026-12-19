@@ -2,7 +2,7 @@ import {planRequest} from './reference/planner.mjs';
 import {scenario} from './scenarios.mjs';
 import {solve,PlanError} from './reference/engine.mjs';
 export async function bounded(args,get,ms=13000){
- if(args?.mode==='sample-pair'||args?.mode==='sample-frames'){
+ if(['sample-pair','sample-frames','sample-factory'].includes(args?.mode)){
    // Rovo adds page context to the payload. Never pass it to the solver or
    // treat it as an order. Reject explicit Jira inputs, including zero kerf.
    const {issueKeys,stockMm,kerfMm,offcutSku}=args;

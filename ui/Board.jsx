@@ -103,22 +103,24 @@ export default function Board({fetchPlan,openJob,standalone=false,start='exhibit
  const extra=f.parts[0]?.[1]==='598';
  const fixture=scenario(f.kind),names=cases[f.kind].labels;
  const original=!live && String(fixture.stockMm)===f.stock && f.fee==='3' && fixture.jobs.every((j,i)=>j.mm.every((n,k)=>String(n)===f.parts[i][k]));
+ const factory=f.kind==='factory';
  const defaults=original && f.kind!=='exhibit';
  const options=offcutOptions(f,p);
  const adjust=(i,j,v)=>reset({parts:f.parts.map((a,r)=>a.map((s,c)=>i===r&&j===c?v:s))});
  return <main>
  <header><div className="brand"><img alt="" src="icon.svg" width="36" height="36"/>Kerfshift</div>
  {standalone?<nav className="demo"><span>Sample only · No Jira access</span><a href="https://youtu.be/wMq9a8RhbAY">Cloud demo</a><a href="https://github.com/Cliping2077/codegeist-kerfshift">Source</a></nav>:<nav><button aria-pressed={!live} onClick={()=>!live||mode(false)}>Sample workshop</button><button aria-pressed={live} onClick={()=>live||mode(true)}>Use Jira jobs</button></nav>}</header>
- <div className="title row"><div><small>{live?'JIRA  /  READ ONLY':f.kind==='frames'?'SAMPLE  /  MODELED STOCK':'SAMPLE  /  EXHIBIT FABRICATION'}</small><h1>{live?'Plan a production batch':f.kind==='frames'?'Frame extrusion planner':'Exhibit rail planner'}</h1></div><button onClick={()=>reset(initial(live,f.kind))}>↺ Reset</button></div>
+ <div className="title row"><div><small>{live?'JIRA  /  READ ONLY':factory?'FACTORY ORDER  /  MODELED STOCK':f.kind==='frames'?'SAMPLE  /  MODELED STOCK':'SAMPLE  /  EXHIBIT FABRICATION'}</small><h1>{live?'Plan a production batch':factory?'Aluminium order planner':f.kind==='frames'?'Frame extrusion planner':'Exhibit rail planner'}</h1></div><button onClick={()=>reset(initial(live,f.kind))}>↺ Reset</button></div>
  <div className="grid"><aside>
  <section><h2>{live?'Jira jobs':'Job queue'}</h2>
  {live?<>{field('Open work item keys','keys','JOB-1, JOB-2',false,160)}<p>Up to six jobs from one project. Each needs a RAIL/1 paragraph. Use up to twelve parts total.</p><Builder/></>:<>
  <select className="scenario" aria-label="Sample scenario" value={f.kind} onChange={e=>reset(initial(false,e.target.value))}>
  {Object.entries(cases).map(([value,c])=><option key={value} value={value}>{c.name}</option>)}</select>
- <p>{f.kind==='frames'?'12 lengths from three published frame kits. Stock and allowances are illustrative.':f.kind==='pair'?'Three jobs. Can two of them share one offcut? Edit a length to test another fit.':'Edit finished lengths in mm. Select a job to follow its pieces across bars.'}</p>
+ <p>{factory?'Ten pieces from one published factory order. Change a length or compare two offcuts.':f.kind==='frames'?'12 lengths from three published frame kits. Stock and allowances are illustrative.':f.kind==='pair'?'Three jobs. Can two of them share one offcut? Edit a length to test another fit.':'Edit finished lengths in mm. Select a job to follow its pieces across bars.'}</p>
  {f.parts.map((a,i)=><div key={i} className={'job'+(a.length===4?' four':'')}><button aria-pressed={mark===fixture.jobs[i].key} onClick={()=>pick(fixture.jobs[i].key)}><i className={'c'+i}/>{names[i]}<small>{fixture.jobs[i].key}</small></button>
  {a.map((s,j)=><input key={j} aria-label={names[i]+' part '+(j+1)} inputMode="numeric" maxLength={5} value={s} onChange={e=>adjust(i,j,e.target.value)}/>)}</div>)}
  {f.kind==='exhibit'&&<button className="try" onClick={()=>adjust(0,1,extra?'597':'598')}>{extra?'Undo revision · 598 → 597':f.parts[0][1]==='597'?'Try a +1 mm revision · 597 → 598':'Set entry arch part 2 to 598 mm'}</button>}
+ {factory&&<details><summary>Published data and assumptions</summary><p>DYNA, 2020, p. 158, Table 1, lines 11–13. Only sizes and counts come from this order. We assume compatible stock, 5,100 mm usable length and 3 mm per cut. No measured savings.</p>{standalone&&<a href="https://github.com/Cliping2077/codegeist-kerfshift/blob/main/docs/FACTORY_CASE.md">Check the source and calculation</a>}</details>}
  {f.kind==='frames'&&<details><summary>Where did these sizes come from?</summary><p>We used four pieces per size listed without drilling or tapping labels in the Jelineq and SPOOL3D Voron 2.4 kits. This model assumes compatible raw stock from one shop. The suppliers’ finishes differ.</p>{standalone&&<a href="https://github.com/Cliping2077/codegeist-kerfshift/blob/main/docs/FRAME_CASE.md">Sources and calculations</a>}</details>}</>}
  </section>
  <section><h2>Stock settings <small>mm</small></h2>
@@ -127,7 +129,7 @@ export default function Board({fetchPlan,openJob,standalone=false,start='exhibit
  {live?<div className="pair">{field('Offcut (optional)','rem')}{field('Offcut profile','sku','',false,24)}</div>:<>
  {field('Matching offcut · '+f.sku,'rem','None')}
  <div className="chips">{options.map(s=><button key={s} aria-pressed={s===f.rem} onClick={()=>reset({rem:s})}>{s?s+' mm':'None'}</button>)}</div>
- {defaults&&<p className="explain">{f.kind==='pair'?'Just 20 mm over. Four 1,450 mm pieces leave two 100 mm gaps. Neither fits a 110 mm piece. Both short pieces must move.':'The batch exceeds two bars by 446 mm. A 452 mm offcut fits at most 433 mm of pieces. The next size is 450 + 3 mm.'}</p>}</>}
+ {defaults&&<p className="explain">{factory?'Five of the shortest pieces would need 5,125 mm. Each bar fits at most four. The offcut must take two, at least 2 × 1,025 mm.':f.kind==='pair'?'Just 20 mm over. Four 1,450 mm pieces leave two 100 mm gaps. Neither fits a 110 mm piece. Both short pieces must move.':'The batch exceeds two bars by 446 mm. A 452 mm offcut fits at most 433 mm of pieces. The next size is 450 + 3 mm.'}</p>}</>}
  {live&&<><label className="check"><input type="checkbox" checked={f.confirmed} onChange={e=>reset({confirmed:e.target.checked})}/>I verified compatible material, profile, finish and production window.</label><button className="primary wide" disabled={waiting} onClick={()=>check()}>Check Jira jobs</button></>}
  </section></aside>
  <div className="workspace">{note&&<p className="warn" role="status">{note}</p>}

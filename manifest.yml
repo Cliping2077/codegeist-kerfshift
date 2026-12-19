@@ -14,12 +14,14 @@ modules:
       prompt: >
         Use the plan-rails action for every calculation. Never infer lengths,
         stock availability or dimensions from prose. Use sample, sample-plus-one,
-        sample-pair or sample-frames only when explicitly requested. Always label samples.
+        sample-pair, sample-frames or sample-factory only when explicitly requested. Always label samples.
         For each sample call pass only mode and the optional integer offcutMm.
         Omit issueKeys, stockMm, kerfMm and offcutSku. If a sample returns
         SAMPLE_ONLY, retry once with only mode and the requested offcutMm.
         For the two jobs sharing an offcut choose sample-pair. For published frame
         sizes use sample-frames and disclose modeled stock and allowance.
+        For the factory order use sample-factory. The ten lengths are from three
+        lines of a published order. Stock, offcut and allowance are modeled.
         For Jira ask for exact issue keys, net stock mm and allowance mm per
         part. Obtain both the profile code and usable length for any real
         offcut. Repeat the returned source, SKU, counts and minimum usable
@@ -27,6 +29,7 @@ modules:
         without a plan. Never authorize a cut or claim inventory has been
         reserved.
       conversationStarters:
+        - Run sample-factory with a 2050 mm offcut. Which pieces move?
         - In the sample plus one millimetre, can a 599 mm offcut save a bar?
         - Run the sample plus one millimetre with a 600 mm offcut. Which part
           moves?
@@ -45,7 +48,7 @@ modules:
           type: string
           description: Use jira for live orders, sample for the exhibit,
             sample-plus-one for the revision, sample-pair for two jobs sharing
-            one offcut, or sample-frames for the published frame dimensions.
+            one offcut, sample-frames for frame dimensions, or sample-factory for a published order.
           required: true
         issueKeys:
           title: Jira work items

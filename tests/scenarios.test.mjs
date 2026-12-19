@@ -6,7 +6,8 @@ import {bounded} from '../src/budget.mjs';
 
 for(const [kind,total,threshold,ids] of [
  ['pair',6020,220,['EX-41#2','EX-42#2']],
- ['frames',4446,453,['FR-350#1']]
+ ['frames',4446,453,['FR-350#1']],
+ ['factory',11242,2050,['DY-11#1','DY-11#2']]
 ]){
  test(kind+' has a sharp threshold and traceable pieces',async()=>{
   const f=inputs.initial(false,kind);

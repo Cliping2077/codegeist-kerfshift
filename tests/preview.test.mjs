@@ -18,6 +18,10 @@ test('The public preview is self-contained and offers no Jira access controls',(
  assert.match(html,/Source/);
  assert.match(html,/Two jobs/);
  assert.match(html,/Frame kits/);
+ const factory=render({standalone:true,start:'factory'});
+ assert.match(factory,/11,242/);
+ assert.match(factory,/FACTORY_CASE.md/);
+ assert.match(factory,/2,?049 mm/);
  const pair=render({standalone:true,start:'pair'});
  assert.match(pair,/Three jobs/);
  const frames=render({standalone:true,start:'frames'});

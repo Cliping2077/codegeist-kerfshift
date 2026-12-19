@@ -17,6 +17,10 @@ Open Apps → Kerfshift on a site with the app installed. The editable sample ru
 3. Select **599 mm** and then **600 mm**. The revised arch piece needs 601 mm. A *different* piece, EX-42#2 from the display plinth, needs just 597 + 3. Select **Display plinth** to trace both of its pieces.
 4. Choose **Export plan** for a picking sheet. The sample is labeled. This example consumes the offcut and two new bars. It does not measure cash savings.
 
+### An order from a real factory
+
+[Try ten pieces from a published order](https://cliping2077.github.io/codegeist-kerfshift/#factory). We used the sizes and quantities of lines 11–13 from an aluminium door and window factory. With our modeled allowance and 5,100 mm usable bars, a shortfall of 1,042 mm calls for a 2,050 mm offcut. Try 2,049 first. With 6,100 mm stock no offcut is needed to open only two bars. [Check the source and the arithmetic](docs/FACTORY_CASE.md) or run `node docs/factory-case.mjs`. No customer savings are inferred.
+
 ### Two more decisions to test
 
 Select a scenario above the sample job queue. Change a length to recalculate the threshold. The public board runs entirely in the browser. The installed app also connects to Jira and Rovo.

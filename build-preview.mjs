@@ -10,7 +10,7 @@ const icon='data:image/svg+xml;base64,'+Buffer.from(await read('icon.svg')).toSt
 const js=result.outputFiles[0].text.replaceAll('icon.svg',icon).replaceAll('</script','<\\/script');
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try three editable stock-planning examples. Find the shortest useful offcut and trace each piece back to its job.">
+<meta name="description" content="Try four editable stock-planning examples, including a published factory order. Find the shortest useful offcut and trace each piece back to its job.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Kerfshift · Interactive stock planner</title><link rel="icon" href="${icon}">
 <style>${await read('app.css')}
